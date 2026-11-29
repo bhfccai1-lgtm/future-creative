@@ -32,6 +32,17 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@types/*'
         update-types: ['version-update:semver-major']
+      # merged together on 2026-11-29 they broke main (build, integration, docker): each needs its own migration
+      - dependency-name: tailwindcss # v4: new config + PostCSS plugin
+        update-types: ['version-update:semver-major']
+      - dependency-name: eslint # v10: flat-config / plugin compatibility with eslint-config-next
+        update-types: ['version-update:semver-major']
+      - dependency-name: vitest # v5: projects / config API
+        update-types: ['version-update:semver-major']
+      - dependency-name: bullmq # v6: the publishing / generation queues
+        update-types: ['version-update:semver-major']
+      - dependency-name: ioredis # v6: must move together with bullmq
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

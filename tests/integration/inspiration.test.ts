@@ -21,7 +21,7 @@ class Researcher extends FakeAiProvider {
     return { principles: { composition: 'low hero angle, one product', colors: 'warm amber and navy', lighting: 'soft window light', productPresentation: 'held in hands', mood: 'cosy', takeaways: ['one clear hero'], avoid: ['busy flat lays'] }, usage: { inputTokens: 1500, outputTokens: 300 }, model: 'fake-vision' };
   }
   async generateScene(prompt: string, opts: Parameters<FakeAiProvider['generateScene']>[1]) {
-    if (this.fixedScene) { this.sceneCalls++; return { png: this.fixedScene, model: 'fake-image' }; }
+    if (this.fixedScene) { this.sceneCalls++; return { png: this.fixedScene as Awaited<ReturnType<FakeAiProvider['generateScene']>>['png'], model: 'fake-image' }; }
     return super.generateScene(prompt, opts);
   }
 }
