@@ -17,6 +17,8 @@ export interface QcInput {
   manifest: LayerManifest; background: Buffer; finalImage: Buffer; logoPng: Buffer;
   usedLogoSha: string; approvedLogoSha: string;
   approvedPhones: { key: string; phone: string }[];
+  /** numbers that may appear in the text but are not required on the design (the delivery line) */
+  allowedExtraPhones?: string[];
   /** the reference (Freepik) nearest to the AI scene, by perceptual hash — a near copy blocks approval */
   inspirationNearest?: { id: string; distance: number } | null;
   productAllowed: boolean; duplicates: DupFinding[]; dryRun: boolean;
@@ -59,7 +61,7 @@ export async function runQualityChecks(q: QcInput): Promise<QcReport> {
   checks.push({ id: 'phones', label: 'أرقام الهواتف الصحيحة (سار وسلماباد) موجودة', passed: q.approvedPhones.length > 0 && missingPhones.length === 0, severity: 'BLOCKER', detail: missingPhones.map((p) => `${p.key}: ${p.phone}`).join(', ') || undefined });
 
   const allCopy = [q.headline, q.badge ?? '', q.supportingCopy ?? '', q.cta, q.caption];
-  const wrong = allCopy.flatMap((t) => findWrongPhones(t, q.approvedPhones.map((p) => p.phone)));
+  const wrong = allCopy.flatMap((t) => findWrongPhones(t, [...q.approvedPhones.map((p) => p.phone), ...(q.allowedExtraPhones ?? [])]));
   if (q.inspirationNearest) {
     checks.push({ id: 'inspiration_original', label: 'التصميم أصلي وليس نسخة من مراجع الإلهام', passed: q.inspirationNearest.distance > COPY_DISTANCE, severity: 'BLOCKER', detail: `أقرب مرجع ${q.inspirationNearest.id}: فرق ${q.inspirationNearest.distance}/64` });
   }
