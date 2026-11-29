@@ -97,7 +97,7 @@ export class FakeAiProvider implements AiProvider {
  *  - FakeAiProvider seeds it with the call's position in the test, so every run of a test sees the same pictures.
  * Tests that need a faulty picture script it explicitly (readText answers, failScene, their own generateScene).
  */
-export async function fakeScene(size: string, seedHint: string, background?: 'transparent' | 'opaque') {
+export async function fakeScene(size: string, seedHint: string, background?: 'transparent' | 'opaque'): Promise<Buffer> {
   const [w, h] = size.split('x').map(Number);
   const hash = (s: string) => parseInt(createHash('sha256').update(s).digest('hex').slice(0, 8), 16);
   const n = hash(seedHint), hue = n % 360;
